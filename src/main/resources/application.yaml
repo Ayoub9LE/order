@@ -1,0 +1,19 @@
+server:
+  port: 8000
+  shutdown: graceful          # finit les requêtes en cours avant de s'arrêter
+
+spring:
+  application:
+    name: order
+  main:
+    banner-mode: "off"
+  jackson:
+    property-naming-strategy: SNAKE_CASE
+
+app:
+  version: ${APP_VERSION:dev}
+  platform: ${PLATFORM:local}        # local, ec2 ou eks
+  fault-rate: ${FAULT_RATE:0}        # 0.2 = 20 % d'erreurs volontaires
+  payment-delay-ms: ${PAYMENT_DELAY_MS:50}
+  database-url: ${DATABASE_URL:postgresql://localhost:5432/orders}
+  db-pool-size: ${DB_POOL_SIZE:5}
